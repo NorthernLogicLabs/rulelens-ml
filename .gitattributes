@@ -1,0 +1,11 @@
+# Normalise text files to LF across Windows and Linux
+* text=auto eol=lf
+
+# Preserve binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';base-uri 'none';object-src 'none';form-action 'none'"
+    />
+    <title>RuleLens ML · Northern Logic Labs</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="#welcome" class="brand"
+          ><img src="mark.svg" alt="" />RuleLens <b>ML</b></a
+        >
+        <nav>
+          <a href="#welcome">Intro</a> <a href="#guide">Guided tour</a
+          ><a href="#lab">Model lab</a><a href="#case">Case study</a>
+        </nav>
+        <span class="maker">Northern Logic Labs</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="status" role="status">Loading the trained trees…</p>
+      <section id="welcome" hidden>
+        <div class="opening">
+          <div>
+            <div class="kicker">RULELENS ML &nbsp; / &nbsp; INTRODUCTION</div>
+            <h1>How did the computer decide?</h1>
+            <p>
+              <strong>Machine learning (ML)</strong> is a way for computers to
+              learn patterns from examples. The result is a
+              <strong>model</strong> that can use those patterns to make a
+              prediction about a new example.
+            </p>
+            <p>
+              Imagine an email filter that marks a message as spam. What led to
+              that decision? RuleLens ML lets you investigate that kind of
+              question using a much simpler example. You’ll turn a prediction
+              into a rule you can read and test.
+            </p>
+            <div class="links">
+              <a class="start" href="#guide">Take the guided tour →</a
+              ><a class="tour" href="#lab">Open the model lab</a>
+            </div>
+          </div>
+          <article class="tinyTree">
+            <div class="kicker">TRY A TRAINED TREE</div>
+            <h2>One question, two possible answers</h2>
+            <p>
+              Imagine a point on a graph. Choose its height, called
+              <strong>x2</strong>. The numbers 0 and 1 are simply names for two
+              groups.
+            </p>
+            <div class="heights">
+              <button id="low">x2 = 0</button
+              ><button id="high">x2 = 0.50</button>
+            </div>
+            <div class="ask" id="ask"></div>
+            <div class="fork">
+              <div id="yes"></div>
+              <div id="no"></div>
+            </div>
+            <p role="status" id="why"></p>
+          </article>
+        </div>
+        <article class="meaning">
+          <div>
+            <h2>Read a rule</h2>
+            <p>
+              A <strong>decision tree</strong> asks a series of yes or no
+              questions. Write down the answers on the way to a prediction and
+              you have an <strong>IF–THEN rule</strong>. It tells you exactly
+              how that tree reached its answer.
+            </p>
+          </div>
+          <div>
+            <h2>Test an explanation</h2>
+            <p>
+              A <strong>random forest</strong> combines predictions from many
+              trees. Here a smaller tree, called a <strong>surrogate</strong>,
+              learns to imitate the forest. Move the star to find where its
+              simpler rules fail to match.
+            </p>
+          </div>
+        </article>
+        <article class="limits">
+          <h2>What can these rules tell us?</h2>
+          <p>
+            A rule can explain a prediction even when the prediction is wrong.
+            In the lab, <strong>accuracy</strong> asks “Did it match the known
+            category?” and <strong>fidelity</strong> asks “Did the smaller tree
+            match the forest?” Two models can agree on the wrong answer.
+          </p>
+          <p>
+            We use 1,000 artificial points, with 200 set aside for checking.
+            Results describe this experiment. They don’t establish cause and
+            effect or tell us how an email filter or another real system would
+            perform. This tour covers two ways to explain predictions within one
+            part of machine learning, called
+            <strong>classification</strong> (choosing a category).
+          </p>
+        </article>
+        <article class="history">
+          <div class="kicker">A SHORT HISTORY</div>
+          <h2>From learning patterns to explaining them</h2>
+          <p>
+            Four milestones show how researchers have tackled two related
+            questions. Can a computer improve with experience? Can people follow
+            the rules behind its predictions?
+          </p>
+          <ol>
+            <li>
+              <strong>1959</strong>
+              <div>
+                <h3>Learning from play</h3>
+                Arthur Samuel described a computer program that improved its
+                play at draughts (checkers) through experience. A programmer
+                could give a computer the rules of the game and still leave it
+                to learn which moves worked well.
+                <a
+                  href="https://www.cs.virginia.edu/~evans/greatworks/samuel1959.pdf"
+                  >Samuel’s paper (PDF)</a
+                >
+              </div>
+            </li>
+            <li>
+              <strong>1987</strong>
+              <div>
+                <h3>Turning a tree into written rules</h3>
+                J. Ross Quinlan described how to turn a decision tree into a
+                compact set of rules. In the first demo you can see the starting
+                idea. Each route through the tree gives one rule. We keep every
+                route so you can check it.
+                <a href="https://ijcai.org/proceedings/1987/63"
+                  >Quinlan’s paper</a
+                >
+              </div>
+            </li>
+            <li>
+              <strong>1995</strong>
+              <div>
+                <h3>Learning from another model</h3>
+                Mark Craven and Jude Shavlik presented TREPAN, which asked a
+                trained neural network for predictions and built a tree to
+                approximate its behaviour. Our second demo shares that aim but
+                uses a different method and a forest.
+                <a
+                  href="https://papers.nips.cc/paper_files/paper/1995/hash/45f31d16b1058d586fc3be7207b58053-Abstract.html"
+                  >TREPAN conference paper</a
+                >
+              </div>
+            </li>
+            <li>
+              <strong>2001</strong>
+              <div>
+                <h3>Combining many trees</h3>
+                Leo Breiman described random forests. Combining trees can
+                improve predictions, but it leaves many paths to inspect. In our
+                experiment, five rules match the 100-tree forest on 177 of 200
+                checking points. The other 23 show what the simpler explanation
+                misses.
+                <a
+                  href="https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf"
+                  >Breiman’s paper (PDF)</a
+                >
+              </div>
+            </li>
+          </ol>
+          <a class="tour" href="#guide"
+            >Next, test a hand-written rule with fruit →</a
+          >
+        </article>
+      </section>
+      <section id="guide" hidden>
+        <div class="kicker">GUIDED TOUR &nbsp; / &nbsp; INTRODUCTION</div>
+        <h1>How would you sort a fruit basket?</h1>
+        <p>
+          Imagine sorting a batch of fruit with just one question. Does the
+          fruit weigh 150 grams or less?
+        </p>
+        <article>
+          <h2>Try a simple rule</h2>
+          <p>
+            In this imaginary basket, our rule predicts apple for a weight up to
+            150 g and orange for anything heavier.
+          </p>
+          <label
+            >Weight
+            <input id="weight" type="range" min="90" max="220" value="140" />
+            <output id="fruit"></output
+          ></label>
+          <p>
+            150 g is a <strong>threshold</strong>. The answer sends you down one
+            of two branches. A branch ends at a leaf, which gives the
+            prediction. Try 150 g and then 151 g.
+          </p>
+          <p>
+            We invented this rule. Real apples and oranges overlap in weight. In
+            the next example, a computer learns dividing values by comparing
+            examples with known categories.
+          </p>
+        </article>
+        <article>
+          <h2>From fruit to two coordinates</h2>
+          <p>
+            Our main experiment uses 1,000 artificial points in two curved
+            groups. Each row has a horizontal position (x1), a vertical position
+            (x2) and a known category (0 or 1). The coordinates have no
+            fruit-related meaning.
+          </p>
+          <details>
+            <summary>See the first ten rows</summary>
+            <div id="rows"></div>
+          </details>
+          <p>
+            Follow the star through one tree. Then see how well a small tree can
+            copy a whole forest.
+          </p>
+          <button id="begin">Start with one question →</button>
+        </article>
+      </section>
+      <section id="lab" hidden>
+        <div class="intro">
+          <div>
+            <div class="kicker">INTERACTIVE MODEL LAB</div>
+            <h1>Follow a prediction.</h1>
+            <p>
+              Move the star to see which questions the tree asks and how it
+              decides.
+            </p>
+          </div>
+          <a class="tour" href="#guide">New here? Take the tour →</a>
+        </div>
+        <div class="tools">
+          <div class="seg">
+            <button id="direct">Decision tree</button
+            ><button id="surrogate">Forest &amp; surrogate</button>
+          </div>
+          <label
+            >Depth limit
+            <input type="range" min="1" max="6" value="3" id="depth" />
+            <output id="level">3</output></label
+          ><button id="reset">↺ Reset</button>
+        </div>
+        <p class="note" id="definition"></p>
+        <div class="grid">
+          <article>
+            <div class="line">
+              <h2>Prediction map</h2>
+              <span id="prediction" aria-live="polite"></span>
+            </div>
+            <div class="key">
+              <span class="blue">●</span> Class 0
+              <span class="red">▲</span> Class 1 <span>★</span> Your point
+              <span id="rings"></span>
+            </div>
+            <svg
+              id="map"
+              viewBox="0 0 550 340"
+              role="img"
+              aria-label="Prediction regions and checking examples. Use the coordinate fields to move the star."
+            ></svg>
+            <div class="coords">
+              <label
+                >x1
+                <input
+                  id="x"
+                  type="number"
+                  step=".01"
+                  min="-1.7"
+                  max="2.7"
+                  value="0" /></label
+              ><label
+                >x2
+                <input
+                  id="y"
+                  type="number"
+                  step=".01"
+                  min="-1.3"
+                  max="1.8"
+                  value="0" /></label
+              ><select aria-label="Load example" id="example">
+                <option value="">Load example…</option>
+                <option value="same">Same class, new leaf</option>
+                <option value="change">Change class</option>
+                <option value="diff">Forest disagreement</option>
+              </select>
+            </div>
+            <div id="error" role="alert"></div>
+            <p class="note">
+              Shapes show known categories for 200 checking points. Background
+              colours show tree predictions. The star is a new input with no
+              known category.
+            </p>
+          </article>
+          <article>
+            <div class="line">
+              <h2>Decision path</h2>
+              <span id="steps"></span>
+            </div>
+            <p class="note">
+              Select a question to locate its threshold on the map.
+            </p>
+            <div id="path"></div>
+            <div class="rule">
+              <div class="kicker">MATCHING RULE</div>
+              <div id="rule"></div>
+            </div>
+            <p id="compare"></p>
+            <details>
+              <summary>Explore the full tree</summary>
+              <p>
+                Indented branches show Yes (≤) and No (&gt;). Select any
+                question to preview its dividing line. Only highlighted steps
+                apply to your star.
+              </p>
+              <div id="tree"></div>
+            </details>
+          </article>
+        </div>
+        <div id="metrics"></div>
+        <article>
+          <div class="kicker">GUIDED CHALLENGE</div>
+          <h2 id="question"></h2>
+          <div id="answers"></div>
+          <p id="feedback" aria-live="polite"></p>
+          <button id="next"></button>
+          <a class="tour" href="#lab">Review the map ↑</a>
+        </article>
+        <article>
+          <details>
+            <summary>How do I read this map?</summary>
+            <p>
+              Each symbol is one checking row. A blue dot on a pink background
+              means the tree made a mistake. The dashed lines show the current
+              questions. A selected line turns purple. The line stops where
+              earlier questions no longer allow that branch.
+            </p>
+            <p>
+              AND means every condition must hold together. Displayed thresholds
+              are rounded. Select a question for the stored value. Crossing a
+              threshold can change the leaf without changing the predicted
+              class.
+            </p>
+          </details>
+          <details>
+            <summary>Why does a branch stop?</summary>
+            <p>
+              During training, a branch stops if its examples share one
+              category, the depth limit is reached or no permitted split
+              remains. Each new group needs at least five training examples. A
+              leaf predicts the most common training category in that group. A
+              tie here goes to class 0. Moving the star follows an existing
+              tree. Changing the limit selects another trained tree.
+            </p>
+          </details>
+          <details>
+            <summary>Compare all six depths</summary>
+            <div id="scores"></div>
+            <p>
+              Accuracy compares predictions with known categories. Fidelity
+              compares the surrogate with the forest, even if the forest is
+              wrong. The same 200 examples are reused for exploration. A
+              separate fresh test would be needed to judge a depth chosen using
+              these scores.
+            </p>
+          </details>
+        </article>
+      </section>
+      <section id="case" hidden>
+        <div class="kicker">NORTHERN LOGIC LABS &nbsp; / &nbsp; CASE STUDY</div>
+        <h1>Different path, same answer.</h1>
+        <p>
+          How much of a complex model can a handful of readable rules explain?
+        </p>
+        <article>
+          <h2>The missing line</h2>
+          <p>
+            While learning to read a decision tree, I couldn’t find the
+            threshold 0.362255 on the graph. I had moved the star to −0.50. That
+            took it down a branch where the question never came up. Even on the
+            right branch, both leaves predicted class 0, so there was no colour
+            change.
+          </p>
+          <p>
+            That experience shaped RuleLens ML. You can now select a question to
+            see exactly where it applies, including branches outside the current
+            path.
+          </p>
+          <button id="try">Try the two leaves →</button>
+        </article>
+        <article>
+          <h2>What did the simpler model lose?</h2>
+          <p>
+            At depth three, five rules matched the forest on 177 of 200 points.
+            Those 23 disagreements show where a short explanation misses part of
+            the forest’s behaviour. A rule describes the smaller tree exactly.
+            It can only approximate the forest.
+          </p>
+          <details>
+            <summary>How the models learn</summary>
+            <p>
+              Python generates two noisy crescents using scikit-learn’s
+              make_moons. The direct tree and 100-tree forest learn from 600
+              labelled examples. A surrogate tree learns the forest’s
+              predictions on 200 different points. The last 200 are withheld
+              from training.
+            </p>
+            <p>
+              A tree tests possible cuts between nearby values and favours
+              splits that reduce the mixture of categories, measured by Gini
+              impurity. The forest averages class probabilities from trees
+              trained with random sampling and feature selection. The surrogate
+              learns the resulting categories without reading the forest’s
+              branches. In the depth-three exercise, two neighbouring training
+              values at the third question are about 0.361559 and 0.362951.
+              Their midpoint gives the threshold near 0.362255.
+            </p>
+          </details>
+          <details>
+            <summary>Architecture and verification</summary>
+            <p>
+              Python exports trained trees and synthetic points as JSON.
+              TypeScript follows branches in your browser. The browser converts
+              coordinates to single precision before comparing them with stored
+              thresholds. The test suite compares paths and predictions with
+              Python across all six depths and checks values around splits.
+            </p>
+            <p>
+              The model is a teaching example. Its scores describe this
+              particular synthetic sample and cannot establish how well it works
+              on real problems.
+            </p>
+          </details>
+          <details>
+            <summary>Development and AI assistance</summary>
+            <p>
+              I reviewed the explanations as a beginner, questioned confusing
+              examples and directed the learning flow. OpenAI Codex assisted
+              with research, coding, tests and drafting. One early test assumed
+              a different path would change the prediction. Following both paths
+              showed why that assumption was wrong.
+            </p>
+          </details>
+        </article>
+        <a class="tour" href="#lab">Explore the models →</a>
+      </section>
+    </main>
+    <footer class="wrap">
+      Northern Logic Labs &nbsp; / &nbsp; Secure by design. Driven by curiosity.
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
